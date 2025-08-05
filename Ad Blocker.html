@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NeuroNet AdBlock</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(ellipse at bottom, #0a0a1a 0%, #000 100%);
+      color: #00ffff;
+      overflow-y: scroll;
+      min-height: 100vh;
+      position: relative;
+    }
+    header {
+      padding: 80px 20px 40px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      background: rgba(0,0,0,0.5);
+      box-shadow: 0 0 20px #00ffff88;
+      border-radius: 0 0 40px 40px;
+      user-select: none;
+    }
+    header h1 {
+      font-size: 3.8rem;
+      background: linear-gradient(90deg, #00ffff, #0055ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+    header p {
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+      color: #a0f0ffdd;
+    }
+    button.btn-buy {
+      cursor: pointer;
+      background: linear-gradient(45deg, #00ffff, #0055ff);
+      border: none;
+      padding: 18px 48px;
+      font-size: 1.3rem;
+      border-radius: 32px;
+      color: black;
+      font-weight: 700;
+      box-shadow: 0 0 12px #00ffffaa;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      user-select: none;
+    }
+    button.btn-buy:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px #00ffffee;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 60px auto 120px;
+      padding: 0 24px;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 24px;
+      box-shadow: 0 0 40px #00ffff55;
+      user-select: text;
+      color: #ccf9ff;
+      line-height: 1.6;
+    }
+    main h2 {
+      margin-bottom: 20px;
+      color: #00ffff;
+      font-weight: 700;
+      font-size: 2.4rem;
+      text-align: center;
+      text-shadow: 0 0 8px #00ffffaa;
+    }
+    main p {
+      font-size: 1.15rem;
+      padding: 0 12px;
+      margin-bottom: 18px;
+    }
+
+    /* Tutorial sections */
+    .tutorial {
+      background: rgba(0, 255, 255, 0.1);
+      border: 1px solid #00ffff55;
+      border-radius: 16px;
+      padding: 16px 24px;
+      margin-bottom: 30px;
+      box-shadow: 0 0 15px #00ffff44;
+    }
+    .tutorial h3 {
+      color: #00ffff;
+      margin-bottom: 12px;
+      font-weight: 700;
+      font-size: 1.8rem;
+      text-shadow: 0 0 6px #00ffffaa;
+    }
+    .tutorial p {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: #b0f7ffcc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #004466cc;
+      font-weight: 600;
+      letter-spacing: 1px;
+      user-select: none;
+      text-shadow: 0 0 10px #00ffff44;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Starfield canvas */
+    #starfield {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Sphere container */
+    #sphere-container {
+      width: 100%;
+      max-width: 600px;
+      height: 400px;
+      margin: 40px auto;
+      position: relative;
+      z-index: 10;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="starfield"></canvas>
+
+  <header>
+    <h1>NeuroNet AdBlock</h1>
+    <p>Only $0.01 — Lifetime Space-Grade Ad Blocking</p>
+    <button class="btn-buy" id="buyBtn">Buy Now for $0.01</button>
+  </header>
+
+  <main>
+    <h2>About NeuroNet AdBlock</h2>
+    <p>
+      At NeuroNetVPN, we've engineered an advanced layer of digital protection—meticulously designed to neutralize intrusive ads, safeguard your privacy, and outmaneuver cyber threats with unparalleled precision. Now available as NeuroNet AdBlock for just 1 cent, once and forever.
+    </p>
+
+    <div id="sphere-container"></div>
+
+    <section class="tutorial" id="edge">
+      <h3>Set-It-Up-On-Microsoft-Edge!</h3>
+      <p>First, press buy, it really costs nothing! Extract the folder, then on Microsoft Edge press the ••• (menu) → Extensions → Developer Mode → Load unpacked, and select the extracted extension folder. Congrats!</p>
+    </section>
+
+    <section class="tutorial" id="chrome">
+      <h3>Set-It-Up-On-Google-Chrome!</h3>
+      <p>After buying and extracting the folder, open Chrome and go to chrome://extensions/, enable Developer Mode (top right), click "Load unpacked", then select the extension folder. Your ad blocker is now active!</p>
+    </section>
+
+    <section class="tutorial" id="firefox">
+      <h3>Set-It-Up-On-Mozilla-Firefox!</h3>
+      <p>After extracting, open Firefox and go to about:debugging#/runtime/this-firefox, click “Load Temporary Add-on”, and select the manifest.json file inside your extracted folder. Your ad blocker will run until Firefox closes.</p>
+    </section>
+
+    <section class="tutorial" id="brave">
+      <h3>Set-It-Up-On-Brave-Browser!</h3>
+      <p>Extract the downloaded folder. Open Brave and navigate to brave://extensions/, enable Developer Mode, click "Load unpacked", and select your extension folder. Your blocker is ready to go!</p>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2025 NeuroNet AdBlock. All rights reserved.
+  </footer>
+
+  <!-- Three.js -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.150.0/build/three.min.js"></script>
+
+  <script>
+    // Download function - triggers file download directly
+    document.getElementById('buyBtn').addEventListener('click', () => {
+      const link = document.createElement('a');
+      // Dropbox direct download link:
+      link.href = 'https://www.dropbox.com/scl/fi/3uhe0fjd3v5u7hkwgkcmn/Ad-Blocker.zip?rlkey=4hhwksa4rickvr425r5xly4nt&st=26afo7lf&dl=1';
+      link.download = 'NeuroNetAdBlock.zip'; // suggested filename
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+
+    // Setup Three.js scene for spiky sphere
+    const container = document.getElementById('sphere-container');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    container.appendChild(renderer.domElement);
+
+    // Icosahedron geometry for spiky sphere
+    const geometry = new THREE.IcosahedronGeometry(2, 1);
+    const material = new THREE.MeshStandardMaterial({ color: 0x00ffff, wireframe: true });
+    const spikySphere = new THREE.Mesh(geometry, material);
+    scene.add(spikySphere);
+
+    // Lighting
+    const light = new THREE.PointLight(0xffffff, 1.2);
+    light.position.set(5, 5, 5);
+    scene.add(light);
+
+    camera.position.z = 6;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      spikySphere.rotation.x += 0.006;
+      spikySphere.rotation.y += 0.01;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Handle window resizing
+    window.addEventListener('resize', () => {
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      renderer.setSize(width, height);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+    });
+
+  </script>
+
+  <!-- Starfield Background -->
+  <script>
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createStars(count) {
+      stars = [];
+      for(let i=0; i<count; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 1.3,
+          alpha: Math.random() * 0.8 + 0.2
+        });
+      }
+    }
+
+    function drawStars() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      for(const star of stars) {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
+        ctx.fill();
+      }
+    }
+
+    function animateStars() {
+      drawStars();
+      requestAnimationFrame(animateStars);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      createStars(200);
+    });
+
+    resizeCanvas();
+    createStars(200);
+    animateStars();
+  </script>
+
+</body>
+</html>
